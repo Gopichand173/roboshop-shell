@@ -26,3 +26,14 @@ PYTHON() {
   pip3 install -r requirements.txt
   SYSTEMD
 }
+
+MAVEN(){
+  dnf install maven unzip -y
+  APP_PREREQ
+  mvn clean package
+  mv target/${component}-1.0.jar ${component}.jar
+
+  dnf install mysql -y
+
+  SYSTEMD
+}
